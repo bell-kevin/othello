@@ -282,7 +282,7 @@ export default function App() {
 
   const sideLabel = (p: Player): string => {
     if (!vsAi) return playerName(p);
-    return p === human ? 'You' : `Computer · ${levelName(settings.level)}`;
+    return p === human ? 'You' : 'Computer';
   };
 
   let status: string;
@@ -316,7 +316,11 @@ export default function App() {
         <span className="player-text">
           <span className="player-name">{sideLabel(p)}</span>
           <span className="player-sub">
-            {active ? (isComputer && thinking ? <span className="dots" aria-label="thinking"><i /><i /><i /></span> : 'to move') : (score?.winner === p ? 'winner' : playerName(p))}
+            {active
+              ? (isComputer && thinking ? <span className="dots" aria-label="thinking"><i /><i /><i /></span> : 'to move')
+              : score?.winner === p ? 'winner'
+              : isComputer ? `${levelName(settings.level)} · ${playerName(p)}`
+              : playerName(p)}
           </span>
         </span>
         <span className="player-count" aria-label={`${n} discs`}>{n}</span>

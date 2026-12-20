@@ -704,6 +704,15 @@ button:disabled { cursor: default; }
 .result-dash { font-size: 2rem; color: var(--muted); }
 
 /* ------------------------------------------------------------------ */
+/* Wide screens: these come last so they win over the base rules above. */
+/* ------------------------------------------------------------------ */
+
+@media (min-width: 640px) and (min-aspect-ratio: 9/8) {
+  .scoreboard { grid-template-columns: 1fr; }
+  .moves { display: flex; }
+}
+
+/* ------------------------------------------------------------------ */
 /* Reduced motion                                                      */
 /* ------------------------------------------------------------------ */
 
