@@ -4,6 +4,10 @@
 
 Play it here: <https://bell-kevin.github.io/othello/>
 
+![The board and side panel on a desktop, in dark mode](screenshots/desktop-dark.png)
+
+<img src="screenshots/phone-light.png" alt="The game on a phone in light mode, with a hint ring on the suggested square" width="320">
+
 A free and open source Othello (also known as Reversi) that plays well on a phone, a tablet and a desktop. Play against a computer opponent with five difficulty levels, or with a friend on the same device. It follows the official rules of the World Othello Federation and saves your game on your device so you can pick it up later.
 
 ## Features
