@@ -336,7 +336,7 @@ export default function App() {
           Othello
         </h1>
         <nav className="top-actions" aria-label="Game menu">
-          <button type="button" className="chip-button" onClick={() => setDialog('new')}>
+          <button type="button" className="chip-button new-game" onClick={() => setDialog('new')} aria-label="New game">
             <PlusIcon /><span>New game</span>
           </button>
           <button type="button" className="icon-button" onClick={() => setSettings((s) => ({ ...s, theme: s.theme === 'dark' || (s.theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'light' : 'dark' }))} aria-label="Switch light or dark theme">
