@@ -278,6 +278,10 @@ button:disabled { cursor: default; }
   }
   .new-game:hover { background: var(--accent-2); }
 }
+/* The narrowest phones: the light/dark switch lives in Settings too. */
+@media (max-width: 360px) {
+  .theme-toggle { display: none; }
+}
 @media (max-width: 480px) and (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) .new-game { color: #062214; }
 }
@@ -330,9 +334,10 @@ button:disabled { cursor: default; }
 /* Phones in portrait: tighter cards so "Computer" fits beside the count. */
 @media (max-width: 480px) {
   .scoreboard { gap: 6px; }
-  .player { gap: 8px; padding: 8px 10px; border-radius: 14px; }
+  .player { gap: 6px; padding: 8px 10px 8px 8px; border-radius: 14px; }
   .player .swatch { width: 20px; height: 20px; }
-  .player-count { font-size: 1.45rem; min-width: 0; }
+  .player-name { font-size: 0.95rem; }
+  .player-count { font-size: 1.3rem; min-width: 0; }
 }
 
 .swatch {

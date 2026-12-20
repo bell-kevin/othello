@@ -319,7 +319,7 @@ export default function App() {
             {active
               ? (isComputer && thinking ? <span className="dots" aria-label="thinking"><i /><i /><i /></span> : 'to move')
               : score?.winner === p ? 'winner'
-              : isComputer ? `${levelName(settings.level)} · ${playerName(p)}`
+              : isComputer ? levelName(settings.level)
               : playerName(p)}
           </span>
         </span>
@@ -339,7 +339,7 @@ export default function App() {
           <button type="button" className="chip-button new-game" onClick={() => setDialog('new')} aria-label="New game">
             <PlusIcon /><span>New game</span>
           </button>
-          <button type="button" className="icon-button" onClick={() => setSettings((s) => ({ ...s, theme: s.theme === 'dark' || (s.theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'light' : 'dark' }))} aria-label="Switch light or dark theme">
+          <button type="button" className="icon-button theme-toggle" onClick={() => setSettings((s) => ({ ...s, theme: s.theme === 'dark' || (s.theme === 'system' && window.matchMedia?.('(prefers-color-scheme: dark)').matches) ? 'light' : 'dark' }))} aria-label="Switch light or dark theme">
             <span className="only-dark"><SunIcon /></span><span className="only-light"><MoonIcon /></span>
           </button>
           <button type="button" className="icon-button" onClick={() => setDialog('rules')} aria-label="How to play">
