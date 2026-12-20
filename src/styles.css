@@ -232,17 +232,22 @@ button:disabled { cursor: default; }
       920px
     );
     grid-template-columns: var(--board-size) var(--side);
-    grid-template-rows: auto auto 1fr;
+    /* The side panel is exactly as tall as the board; the move list scrolls. */
+    grid-template-rows: auto auto minmax(0, 1fr);
     grid-template-areas:
       'board score'
       'board controls'
       'board moves';
+    flex: 0 0 auto;
+    height: calc(var(--board-size) + 28px);
+    margin: auto 0;
     gap: 14px 24px;
-    align-content: center;
+    align-content: stretch;
     padding: 8px 20px 20px;
   }
   .board-area { align-self: start; }
-  .moves { display: flex; min-height: 0; max-height: 100%; }
+  .moves { display: flex; min-height: 0; overflow: hidden; }
+  .move-list { min-height: 0; }
   .moves-toggle { display: none !important; }
   .scoreboard { grid-template-columns: 1fr; }
 }

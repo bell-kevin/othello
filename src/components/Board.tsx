@@ -97,7 +97,7 @@ export function Board(props: BoardProps) {
               const sq = row * SIZE + col;
               const cell = board[sq];
               const isLegal = interactive && legalSet.has(sq);
-              const label = `${squareName(sq)}, ${describe(cell)}${isLegal ? ', legal move' : ''}${sq === lastMove ? ', last move' : ''}`;
+              const label = `${squareName(sq)}, ${describe(cell)}${isLegal ? ', legal move' : ''}${sq === hint ? ', suggested by hint' : ''}${sq === lastMove ? ', last move' : ''}`;
               return (
                 <div role="gridcell" className="cell-wrap" key={sq}>
                   <button
