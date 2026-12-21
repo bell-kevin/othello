@@ -357,6 +357,12 @@ button:disabled { cursor: default; }
   .player-count { font-size: 1.3rem; min-width: 0; }
 }
 
+/* Leave enough room for the computer label and its two-digit score. */
+@media (max-width: 350px) {
+  .player { gap: 4px; padding-inline: 5px; }
+  .player .swatch { width: 14px; height: 14px; }
+}
+
 .swatch {
   display: inline-block; width: 26px; height: 26px; border-radius: 50%; flex: none;
   box-shadow: 0 2px 3px #0005;
