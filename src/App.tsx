@@ -68,6 +68,13 @@ export default function App() {
   const [toast, setToast] = useState<{ text: string; id: number } | null>(null);
   const [announcement, setAnnouncement] = useState('');
   const [movesOpen, setMovesOpen] = useState(false);
+  const moveList = useRef<HTMLOListElement>(null);
+
+  // Keep the latest turn in view without moving the game board on the page.
+  useEffect(() => {
+    const list = moveList.current;
+    if (list) list.scrollTop = list.scrollHeight;
+  }, [record.position, movesOpen, dialog]);
 
   const ai = useRef<AiClient | null>(null);
   const hintAi = useRef<AiClient | null>(null);
@@ -408,7 +415,7 @@ export default function App() {
           {state.turns.length === 0 ? (
             <p className="empty-note">No moves yet. Black moves first.</p>
           ) : (
-            <ol className="move-list">
+            <ol className="move-list" ref={moveList}>
               {state.turns.map((t, i) => (
                 <li key={i} className={t.kind === 'pass' ? 'pass' : ''}>
                   <span className={`swatch tiny ${t.player === BLACK ? 'is-black' : 'is-white'}`} />
